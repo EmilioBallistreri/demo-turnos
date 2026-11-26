@@ -3,287 +3,904 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turnero Peluquería | Iniciar Sesión o Registrarse</title>
-  <meta name="description" content="Aplicación web de turnos de peluquería. Registrate como cliente o como peluquero e ingresá a tu panel exclusivo.">
+  <title>Vadón Peluquería y Barbería | Unquillo • Mendiolaza • Villa Allende</title>
+  <meta name="description" content="Vadón Peluquería y Barbería en Sierras Chicas, Córdoba. Sucursales en Unquillo (Av. San Martín 892), Mendiolaza (Av. Martín Tissera 1453) y Villa Allende (Av. Sáenz Peña 110). Horario de 10 a 21 hs.">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23cda34f'><circle cx='6' cy='6' r='3'/><circle cx='6' cy='18' r='3'/><line x1='20' y1='4' x2='8.12' y2='15.88'/><line x1='14.47' y1='14.48' x2='20' y2='20'/><line x1='8.12' y1='8.12' x2='12' y2='12'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="assets/images/vadon-logo.svg">
 </head>
-<body class="auth-page-body">
+<body>
+
+  <!-- Definición reutilizable del Logo Oficial de WhatsApp e Instagram -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.031 2C6.508 2 2.023 6.484 2.023 12.005c0 1.766.461 3.49 1.337 5.01L2 22l5.122-1.343a9.97 9.97 0 0 0 4.906 1.288h.004c5.522 0 10.007-4.484 10.007-10.005C22.039 6.484 17.554 2 12.031 2zm5.822 14.156c-.247.697-1.438 1.332-2.007 1.417-.529.079-1.199.112-1.936-.122-.447-.142-1.021-.332-1.756-.649-3.09-1.334-5.108-4.446-5.262-4.652-.154-.206-1.256-1.671-1.256-3.188 0-1.517.795-2.263 1.077-2.572.283-.309.617-.386.823-.386.205 0 .411.003.591.011.19.009.444-.072.694.531.257.618.874 2.136.951 2.29.077.154.128.334.026.54-.103.206-.154.334-.308.515-.154.18-.324.402-.463.54-.154.154-.315.321-.135.63.18.309.8 1.32 1.718 2.138 1.18.105 2.174 1.375 2.482 1.53.309.154.489.128.669-.077.18-.206.771-.899.977-1.208.205-.309.411-.257.694-.154.283.103 1.799.849 2.108 1.003.308.154.514.231.591.36.077.129.077.746-.17 1.443z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </symbol>
+  </svg>
 
   <!-- ==========================================================================
-       HEADER SIMPLE DE BIENVENIDA
+       TOP BAR INSTITUCIONAL
        ========================================================================== -->
-  <header class="main-header">
-    <div class="header-container">
-      <div class="brand-wrapper">
-        <div class="brand-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-        </div>
-        <div class="brand-info">
-          <h1>Turnero Peluquería</h1>
-          <p>Plataforma Web para Clientes y Peluqueros</p>
-        </div>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-item">
+        <span>Sucursales Oficiales: <strong>Unquillo • Mendiolaza • Villa Allende</strong></span>
       </div>
-
-      <div class="header-actions" id="activeSessionBanner" style="display: none;">
-        <!-- Se muestra si ya hay sesión iniciada -->
-      </div>
-    </div>
-  </header>
-
-  <!-- ==========================================================================
-       PORTAL DE INICIO DE SESIÓN Y REGISTRO (CLIENTE / PELUQUERO)
-       ========================================================================== -->
-  <main class="auth-portal-main">
-    <div class="auth-portal-container">
-
-      <!-- Encabezado de Bienvenida -->
-      <div class="auth-hero-header">
-        <span class="hero-badge">✦ Acceso a la Aplicación Web</span>
-        <h2 class="auth-main-title">Bienvenido al Turnero de Peluquería</h2>
-        <p class="auth-main-subtitle">
-          Seleccioná una opción para abrir la ventana emergente de registro o iniciar sesión con tu DNI.
-          Cada perfil accede a una web exclusiva según su rol.
-        </p>
-      </div>
-
-      <!-- Selector Principal de Modo: al hacer clic abre el Pop-up Modal -->
-      <div class="auth-role-cards-grid" id="roleSelectorCards">
-        <!-- OPCIÓN 1: REGISTRARSE COMO CLIENTE -->
-        <div class="auth-role-card" data-auth-mode="register-cliente" id="cardRoleCliente">
-          <div class="role-card-badge">Opción 1</div>
-          <div class="role-card-icon">👤</div>
-          <h3>Registrarme como Cliente</h3>
-          <p>
-            Cargá tus datos personales una única vez para que queden guardados automáticamente cuando pidas un turno en el calendario.
-          </p>
-          <ul class="role-card-features">
-            <li>✓ Acceso a la Web exclusiva de Clientes</li>
-            <li>✓ Datos precargados al solicitar turno</li>
-            <li>✓ Calendario de días, meses y horas libres/ocupadas</li>
-          </ul>
-          <span class="role-card-cta">Abrir Registro de Cliente →</span>
-        </div>
-
-        <!-- OPCIÓN 2: REGISTRARSE COMO PELUQUERO -->
-        <div class="auth-role-card" data-auth-mode="register-peluquero" id="cardRolePeluquero">
-          <div class="role-card-badge gold">Opción 2</div>
-          <div class="role-card-icon">✂️</div>
-          <h3>Registrarme como Peluquero</h3>
-          <p>
-            Registrate con tus datos personales para ingresar al panel del peluquero, ver los clientes anotados y gestionar el historial.
-          </p>
-          <ul class="role-card-features">
-            <li>✓ Acceso a la Web exclusiva de Peluqueros</li>
-            <li>✓ Turnero con clientes anotados por día y hora</li>
-            <li>✓ Historial y cambio de estado (Pendiente, Atendido, No atendido)</li>
-          </ul>
-          <span class="role-card-cta">Abrir Registro de Peluquero →</span>
-        </div>
-
-        <!-- OPCIÓN 3: INICIAR SESIÓN (YA REGISTRADO) -->
-        <div class="auth-role-card" data-auth-mode="login" id="cardRoleLogin">
-          <div class="role-card-badge subtle">Ya tengo cuenta</div>
-          <div class="role-card-icon">🔑</div>
-          <h3>Iniciar Sesión</h3>
-          <p>
-            Si ya te registraste previamente como cliente o como peluquero, ingresá con tu número de DNI para ir a tu web.
-          </p>
-          <ul class="role-card-features">
-            <li>✓ Ingreso rápido con tu DNI</li>
-            <li>✓ Redirección automática según tu rol</li>
-            <li>✓ Cuentas de demostración disponibles</li>
-          </ul>
-          <span class="role-card-cta">Abrir Inicio de Sesión →</span>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- ==========================================================================
-       POP-UP MODAL DE REGISTRO E INICIO DE SESIÓN
-       ========================================================================== -->
-  <div class="modal-backdrop" id="authPopupModal">
-    <div class="modal-container auth-modal-container">
-      <div class="modal-header">
-        <h3 id="authModalTitle">Acceso al Turnero</h3>
-        <button type="button" class="btn-close-modal" id="btnCloseAuthModal" title="Cerrar">✕</button>
-      </div>
-
-      <div class="modal-body">
-
-        <!-- FORMULARIO 1: REGISTRO DE CLIENTE -->
-        <form id="formRegisterCliente" class="auth-form-section">
-          <div class="auth-form-header">
-            <div class="auth-form-icon">👤</div>
-            <div>
-              <h3>Registro de Cliente</h3>
-              <p>Estos datos quedarán guardados en la web para cuando solicites un turno.</p>
-            </div>
-          </div>
-
-          <div class="auth-fields-grid">
-            <div class="form-group">
-              <label for="cliFullName">Nombre y Apellido <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="text" id="cliFullName" placeholder="Ej: Juan Ignacio Morales" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="cliBirthDate">Fecha de Nacimiento <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="date" id="cliBirthDate" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="cliDni">DNI <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="text" id="cliDni" placeholder="Ej: 40123456" inputmode="numeric" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="cliPhone">Número de Teléfono <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="tel" id="cliPhone" placeholder="Ej: +54 9 11 4589-2311" required>
-              </div>
-            </div>
-          </div>
-
-          <div id="cliErrorMsg" class="auth-error-box" style="display: none;"></div>
-
-          <div class="auth-form-footer">
-            <div class="auth-info-note">
-              <span>🔒 Al registrarte ingresarás directamente a la <strong>Web de Clientes</strong> con tus datos cargados.</span>
-            </div>
-            <button type="submit" class="btn-confirm-booking auth-submit-btn">
-              <span>Registrarme como Cliente e Ingresar</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- FORMULARIO 2: REGISTRO DE PELUQUERO -->
-        <form id="formRegisterPeluquero" class="auth-form-section">
-          <div class="auth-form-header">
-            <div class="auth-form-icon gold">✂️</div>
-            <div>
-              <h3>Registro de Peluquero</h3>
-              <p>Completá tus datos personales para acceder a la gestión de turnos e historial.</p>
-            </div>
-          </div>
-
-          <div class="auth-fields-grid">
-            <div class="form-group">
-              <label for="barFullName">Nombre y Apellido <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="text" id="barFullName" placeholder="Ej: Nicolás Lombardo" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="barBirthDate">Fecha de Nacimiento <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="date" id="barBirthDate" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="barDni">DNI <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="text" id="barDni" placeholder="Ej: 35112890" inputmode="numeric" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="barPhone">Número de Teléfono <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="tel" id="barPhone" placeholder="Ej: +54 9 11 6789-4321" required>
-              </div>
-            </div>
-          </div>
-
-          <div id="barErrorMsg" class="auth-error-box" style="display: none;"></div>
-
-          <div class="auth-form-footer">
-            <div class="auth-info-note">
-              <span>💈 Al registrarte ingresarás directamente a la <strong>Web de Peluqueros</strong>.</span>
-            </div>
-            <button type="submit" class="btn-confirm-booking auth-submit-btn">
-              <span>Registrarme como Peluquero e Ingresar</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- FORMULARIO 3: INICIAR SESIÓN -->
-        <form id="formLogin" class="auth-form-section">
-          <div class="auth-form-header">
-            <div class="auth-form-icon">🔑</div>
-            <div>
-              <h3>Iniciar Sesión</h3>
-              <p>Ingresá tu DNI y seleccioná tu perfil para entrar a tu web correspondiente.</p>
-            </div>
-          </div>
-
-          <div class="auth-fields-grid">
-            <div class="form-group">
-              <label for="loginDni">Número de DNI <span class="required">*</span></label>
-              <div class="form-input-wrap">
-                <input type="text" id="loginDni" placeholder="Ingresá tu DNI sin puntos" inputmode="numeric" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="loginRole">Ingresar como</label>
-              <div class="form-input-wrap">
-                <select id="loginRole" class="auth-select">
-                  <option value="">Detectar automáticamente por DNI</option>
-                  <option value="cliente">👤 Cliente (Web de Clientes)</option>
-                  <option value="peluquero">✂️ Peluquero (Web de Peluqueros)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div id="loginErrorMsg" class="auth-error-box" style="display: none;"></div>
-
-          <div class="auth-form-footer">
-            <button type="submit" class="btn-confirm-booking auth-submit-btn">
-              <span>Iniciar Sesión</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-
-          <!-- Accesos directos a cuentas registradas / demo -->
-          <div class="quick-demo-accounts">
-            <div class="quick-demo-title">Cuentas registradas para prueba rápida (1 clic):</div>
-            <div class="quick-demo-buttons" id="registeredUsersQuickList">
-              <!-- Poblado dinámicamente desde auth-store.js -->
-            </div>
-          </div>
-        </form>
-
+      <div class="topbar-right">
+        <span class="topbar-item">🕒 Horario: 10:00 a 21:00 hs</span>
+        <a href="https://www.instagram.com/vadonbarberia" target="_blank" rel="noopener" class="topbar-link">
+          <svg class="inline-icon" width="14" height="14"><use href="#icon-instagram"/></svg>
+          <span>@vadonbarberia</span>
+        </a>
+        <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="topbar-link wa-topbar-pill">
+          <svg class="wa-svg-icon" width="15" height="15"><use href="#icon-whatsapp"/></svg>
+          <span>3543 53-4527</span>
+        </a>
       </div>
     </div>
   </div>
 
-  <footer class="app-footer">
-    <div class="footer-inner">
-      <div class="footer-copy">
-        Turnero Peluquería • Plataforma Web con Acceso Diferenciado para Clientes y Peluqueros
+  <!-- ==========================================================================
+       NAVEGACIÓN PRINCIPAL CON EL LOGO OFICIAL DE VADÓN
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="#inicio" class="brand-logo">
+        <img src="assets/images/vadon-logo.svg" alt="Vadón Peluquería y Barbería" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-title">Vadón</span>
+          <span class="brand-subtitle">PELUQUERÍA Y BARBERÍA</span>
+        </div>
+      </a>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#nosotros" class="nav-link">La Barbería</a>
+        <a href="#sucursales" class="nav-link">Sucursales</a>
+        <a href="#servicios" class="nav-link">Servicios y Precios</a>
+        <a href="#turnero" class="nav-link">Turnero Online</a>
+        <a href="#resenas" class="nav-link">Reseñas</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="#turnero" class="btn-nav-cta">Reservar Turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================================
+         HERO PRINCIPAL CON EL LOGO Y DATOS OFICIALES DE VADÓN
+         ======================================================================== -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-brand-badge">
+            <img src="assets/images/vadon-logo.svg" alt="Logo Vadón" class="hero-badge-logo">
+            <span>VADÓN • PELUQUERÍA Y BARBERÍA</span>
+          </div>
+
+          <h1>Estilo, prolijidad y excelencia en Sierras Chicas.</h1>
+          <p class="hero-lead">
+            Te esperamos en nuestras tres sucursales oficiales en <strong>Unquillo</strong> (Av. San Martín 892),
+            <strong>Mendiolaza</strong> (Av. Martín Tissera 1453) y <strong>Villa Allende</strong> (Av. Sáenz Peña 110).
+            Reservá tu turno online con seña o atendete en nuestros salones de <strong>10:00 a 21:00 hs</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#turnero" class="btn-primary-gold">
+              <span>Reservar Turno Online</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="btn-whatsapp-outline">
+              <svg class="wa-svg-icon" width="18" height="18"><use href="#icon-whatsapp"/></svg>
+              <span>WhatsApp 3543 53-4527</span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-stat">
+              <strong>3 Sucursales</strong>
+              <span>Unquillo • Mendiolaza • Villa Allende</span>
+            </div>
+            <div class="highlight-divider"></div>
+            <div class="highlight-stat">
+              <strong>10:00 a 21:00 hs</strong>
+              <span>Horario corrido de atención</span>
+            </div>
+            <div class="highlight-divider"></div>
+            <div class="highlight-stat">
+              <strong id="heroRatingStat">4.9 ★</strong>
+              <span>+2.000 seguidores en @vadonbarberia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-frame">
+          <div class="hero-image-card">
+            <img src="assets/images/hero-salon.jpg" alt="Salón Vadón Peluquería y Barbería">
+          </div>
+          <div class="hero-seal-card">
+            <img src="assets/images/vadon-logo.svg" alt="Sello Oficial Vadón">
+            <div>
+              <strong>Horario Oficial</strong>
+              <span>Lunes a Sábado de 10:00 a 21:00 hs</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="footer-specs">
-        <span>👤 Web Exclusiva Clientes</span>
-        <span>✂️ Web Exclusiva Peluqueros</span>
+    </section>
+
+    <!-- ========================================================================
+         ACCESO RÁPIDO A LAS 3 SUCURSALES OFICIALES
+         ======================================================================== -->
+    <section class="quick-branches-bar">
+      <div class="container">
+        <div class="quick-branches-grid">
+          <div class="quick-branch-item">
+            <div class="qb-info">
+              <span class="qb-badge">SUCURSAL UNQUILLO</span>
+              <h3>Av. San Martín 892</h3>
+              <p>Unquillo • Lun a Sáb de 10:00 a 21:00 hs</p>
+            </div>
+            <button type="button" class="btn-qb-select" data-select-branch="unquillo">
+              Agendar Aquí →
+            </button>
+          </div>
+
+          <div class="quick-branch-item">
+            <div class="qb-info">
+              <span class="qb-badge">SUCURSAL MENDIOLAZA</span>
+              <h3>Av. Martín Tissera 1453</h3>
+              <p>Mendiolaza • Lun a Sáb de 10:00 a 21:00 hs</p>
+            </div>
+            <button type="button" class="btn-qb-select" data-select-branch="mendiolaza">
+              Agendar Aquí →
+            </button>
+          </div>
+
+          <div class="quick-branch-item">
+            <div class="qb-info">
+              <span class="qb-badge">SUCURSAL VILLA ALLENDE</span>
+              <h3>Av. Sáenz Peña 110</h3>
+              <p>Villa Allende • Lun a Sáb de 10:00 a 21:00 hs</p>
+            </div>
+            <button type="button" class="btn-qb-select" data-select-branch="villa-allende">
+              Agendar Aquí →
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- ========================================================================
+         LA BARBERÍA / IDENTIDAD VADÓN
+         ======================================================================== -->
+    <section class="about-section section-padding" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-img-main">
+            <img src="assets/images/tools.jpg" alt="Peluquería y Barbería Vadón">
+          </div>
+          <div class="about-floating-card">
+            <img src="assets/images/vadon-logo.svg" alt="Logo Vadón" class="floating-logo">
+            <span class="floating-text">Peluquería y Barbería con tres sedes en el corredor de Sierras Chicas.</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-tag">VADÓN • PELUQUERÍA Y BARBERÍA</span>
+          <h2 class="section-title">Cuidado de imagen, cortes clásicos y tendencias actuales</h2>
+          <p class="section-desc">
+            En <strong>Vadón Peluquería y Barbería</strong> brindamos una experiencia formal, prolija y dedicada al estilismo masculino en nuestras tres sucursales de
+            <strong>Unquillo</strong>, <strong>Mendiolaza</strong> y <strong>Villa Allende</strong>.
+          </p>
+          <p class="section-desc">
+            Trabajamos tanto con reservas online aseguradas mediante seña como con atención personalizada en horario corrido de <strong>10:00 a 21:00 hs</strong>,
+            cuidando cada detalle en cortes de cabello, degradados y arreglo de barba a navaja.
+          </p>
+
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <span class="pillar-check">✓</span>
+              <div>
+                <h4>Reserva Online con Seña Garantizada</h4>
+                <p>Elegí día, horario y sucursal desde la web para asegurar tu lugar sin tiempos de espera.</p>
+              </div>
+            </div>
+            <div class="about-pillar">
+              <span class="pillar-check">✓</span>
+              <div>
+                <h4>Tres Ubicaciones Estratégicas</h4>
+                <p>Sobre las avenidas principales de Unquillo (Av. San Martín 892), Mendiolaza (Av. Martín Tissera 1453) y Villa Allende (Av. Sáenz Peña 110).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         NUESTRAS 3 SUCURSALES Y HORARIOS OFICIALES
+         ======================================================================== -->
+    <section class="branches-section section-padding bg-soft-sand" id="sucursales">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">NUESTRAS SUCURSALES</span>
+          <h2 class="section-title">Ubicaciones y Horarios</h2>
+          <p class="section-subtitle">
+            Encontranos en nuestras tres direcciones oficiales de Sierras Chicas. Horario de atención de 10:00 a 21:00 hs.
+          </p>
+        </div>
+
+        <div class="branches-cards-grid">
+          <!-- Sucursal 1: Unquillo -->
+          <article class="branch-card">
+            <div class="branch-card-top">
+              <span class="branch-pill">Sede Unquillo</span>
+              <span class="branch-status-open">● 10:00 a 21:00 hs</span>
+            </div>
+            <h3>Vadón Unquillo</h3>
+            <p class="branch-zone">Av. San Martín 892 • Unquillo, Córdoba</p>
+
+            <ul class="branch-details-list">
+              <li>
+                <strong>Dirección Oficial</strong>
+                <span>Av. San Martín 892, Unquillo, Córdoba</span>
+              </li>
+              <li>
+                <strong>Horario de Atención</strong>
+                <span>Lunes a Sábado de 10:00 a 21:00 hs</span>
+              </li>
+              <li>
+                <strong>WhatsApp Consultas</strong>
+                <span class="branch-wa-number">
+                  <svg class="wa-svg-icon" width="16" height="16"><use href="#icon-whatsapp"/></svg>
+                  <span>3543 53-4527</span>
+                </span>
+              </li>
+              <li>
+                <strong>Equipo de Profesionales</strong>
+                <span>Agustín, Tomás y Valentín</span>
+              </li>
+            </ul>
+
+            <div class="branch-card-actions">
+              <button type="button" class="btn-primary-gold full-w" data-select-branch="unquillo">
+                Reservar en Unquillo
+              </button>
+              <div class="branch-secondary-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+San+Martin+892+Unquillo+Cordoba" target="_blank" rel="noopener" class="branch-link-btn">
+                  <span>📍 Cómo llegar</span>
+                </a>
+                <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="branch-link-btn wa-branch-btn">
+                  <svg class="wa-svg-icon" width="15" height="15"><use href="#icon-whatsapp"/></svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sucursal 2: Mendiolaza -->
+          <article class="branch-card">
+            <div class="branch-card-top">
+              <span class="branch-pill">Sede Mendiolaza</span>
+              <span class="branch-status-open">● 10:00 a 21:00 hs</span>
+            </div>
+            <h3>Vadón Mendiolaza</h3>
+            <p class="branch-zone">Av. Martín Tissera 1453 • Mendiolaza, Córdoba</p>
+
+            <ul class="branch-details-list">
+              <li>
+                <strong>Dirección Oficial</strong>
+                <span>Av. Martín Tissera 1453, Mendiolaza, Córdoba</span>
+              </li>
+              <li>
+                <strong>Horario de Atención</strong>
+                <span>Lunes a Sábado de 10:00 a 21:00 hs</span>
+              </li>
+              <li>
+                <strong>WhatsApp Consultas</strong>
+                <span class="branch-wa-number">
+                  <svg class="wa-svg-icon" width="16" height="16"><use href="#icon-whatsapp"/></svg>
+                  <span>3543 53-4527</span>
+                </span>
+              </li>
+              <li>
+                <strong>Equipo de Profesionales</strong>
+                <span>Lucas, Santiago y Ramiro</span>
+              </li>
+            </ul>
+
+            <div class="branch-card-actions">
+              <button type="button" class="btn-primary-gold full-w" data-select-branch="mendiolaza">
+                Reservar en Mendiolaza
+              </button>
+              <div class="branch-secondary-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Martin+Tissera+1453+Mendiolaza+Cordoba" target="_blank" rel="noopener" class="branch-link-btn">
+                  <span>📍 Cómo llegar</span>
+                </a>
+                <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="branch-link-btn wa-branch-btn">
+                  <svg class="wa-svg-icon" width="15" height="15"><use href="#icon-whatsapp"/></svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sucursal 3: Villa Allende -->
+          <article class="branch-card">
+            <div class="branch-card-top">
+              <span class="branch-pill">Sede Villa Allende</span>
+              <span class="branch-status-open">● 10:00 a 21:00 hs</span>
+            </div>
+            <h3>Vadón Villa Allende</h3>
+            <p class="branch-zone">Av. Sáenz Peña 110 • Villa Allende, Córdoba</p>
+
+            <ul class="branch-details-list">
+              <li>
+                <strong>Dirección Oficial</strong>
+                <span>Av. Sáenz Peña 110, Villa Allende, Córdoba</span>
+              </li>
+              <li>
+                <strong>Horario de Atención</strong>
+                <span>Lunes a Sábado de 10:00 a 21:00 hs</span>
+              </li>
+              <li>
+                <strong>WhatsApp Consultas</strong>
+                <span class="branch-wa-number">
+                  <svg class="wa-svg-icon" width="16" height="16"><use href="#icon-whatsapp"/></svg>
+                  <span>3543 53-4527</span>
+                </span>
+              </li>
+              <li>
+                <strong>Equipo de Profesionales</strong>
+                <span>Facundo, Nicolás y Mateo</span>
+              </li>
+            </ul>
+
+            <div class="branch-card-actions">
+              <button type="button" class="btn-primary-gold full-w" data-select-branch="villa-allende">
+                Reservar en Villa Allende
+              </button>
+              <div class="branch-secondary-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Saenz+Pena+110+Villa+Allende+Cordoba" target="_blank" rel="noopener" class="branch-link-btn">
+                  <span>📍 Cómo llegar</span>
+                </a>
+                <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="branch-link-btn wa-branch-btn">
+                  <svg class="wa-svg-icon" width="15" height="15"><use href="#icon-whatsapp"/></svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SERVICIOS Y PRECIOS
+         ======================================================================== -->
+    <section class="services-section section-padding" id="servicios">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">PELUQUERÍA Y BARBERÍA</span>
+          <h2 class="section-title">Servicios y Lista de Precios</h2>
+          <p class="section-subtitle">
+            Precios vigentes en nuestras sucursales de Unquillo, Mendiolaza y Villa Allende.
+            Reservando online abonás una <strong>seña del 50%</strong> y el saldo restante al finalizar el servicio.
+          </p>
+        </div>
+
+        <div class="pricing-menu-grid" id="servicesCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TURNERO ONLINE INTEGRADO CON COBRO DE SEÑA
+         ======================================================================== -->
+    <section class="booking-section section-padding bg-soft-sand" id="turnero">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">RESERVA DE TURNOS</span>
+          <h2 class="section-title">Turnero Online • Vadón</h2>
+          <p class="section-subtitle">
+            Elegí la sucursal, el servicio y tu horario entre las 10:00 y las 21:00 hs. Confirmá tu turno abonando la seña del 50%.
+          </p>
+        </div>
+
+        <div class="turnero-web-layout">
+          <div class="turnero-main-column">
+
+            <!-- PASO 1: SUCURSAL Y SERVICIO -->
+            <div class="booking-box">
+              <div class="booking-box-header">
+                <span class="step-badge">Paso 1</span>
+                <div>
+                  <h3>Sucursal y Servicio</h3>
+                  <p>Seleccioná en cuál de nuestras tres sucursales querés reservar</p>
+                </div>
+              </div>
+
+              <div class="field-label-top">Sucursal:</div>
+              <div class="branch-selector-tabs" id="turneroBranchTabs">
+                <button type="button" class="branch-tab-btn active" data-branch="unquillo">
+                  <strong>Unquillo</strong>
+                  <span>Av. San Martín 892</span>
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="mendiolaza">
+                  <strong>Mendiolaza</strong>
+                  <span>Av. Martín Tissera 1453</span>
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="villa-allende">
+                  <strong>Villa Allende</strong>
+                  <span>Av. Sáenz Peña 110</span>
+                </button>
+              </div>
+
+              <div class="service-barber-row">
+                <div class="form-field">
+                  <label for="bookingServiceSelect">Servicio</label>
+                  <select id="bookingServiceSelect" class="web-input"></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookingBarberSelect">Barbero / Peluquero</label>
+                  <select id="bookingBarberSelect" class="web-input"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 2: FECHA Y HORARIO DISPONIBLE (10:00 A 21:00 HS) -->
+            <div class="booking-box">
+              <div class="booking-box-header">
+                <span class="step-badge">Paso 2</span>
+                <div>
+                  <h3>Fecha y Horario (10:00 a 21:00 hs)</h3>
+                  <p>Seleccioná el día en el calendario y elegí un horario libre</p>
+                </div>
+              </div>
+
+              <div class="calendar-slots-grid">
+                <div class="web-calendar-card">
+                  <div class="cal-header">
+                    <button type="button" class="cal-arrow-btn" id="btnPrevMonth" aria-label="Mes anterior">‹</button>
+                    <span class="cal-current-month" id="calendarMonthYear">Noviembre 2026</span>
+                    <button type="button" class="cal-arrow-btn" id="btnNextMonth" aria-label="Mes siguiente">›</button>
+                  </div>
+                  <div class="cal-weekdays-row">
+                    <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+                  </div>
+                  <div class="cal-days-grid" id="calendarGridDays"></div>
+                  <div class="cal-legend-row">
+                    <span><i class="dot free"></i> Disponible</span>
+                    <span><i class="dot selected"></i> Seleccionado</span>
+                    <span><i class="dot closed"></i> Cerrado</span>
+                  </div>
+                </div>
+
+                <div class="web-timeslots-card">
+                  <div class="timeslots-top">
+                    <h4 id="selectedDateLabel">Seleccioná un horario</h4>
+                    <span class="free-count-pill" id="slotAvailCounter">Horarios</span>
+                  </div>
+                  <div id="slotsGroupContainer" class="timeslots-groups-wrap"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 3: DATOS DEL CLIENTE Y COBRO DE SEÑA -->
+            <div class="booking-box">
+              <div class="booking-box-header">
+                <span class="step-badge">Paso 3</span>
+                <div>
+                  <h3>Tus Datos y Pago de Seña (50%)</h3>
+                  <p>Completá tus datos para registrar la reserva y abonar la seña</p>
+                </div>
+              </div>
+
+              <div class="client-inputs-grid">
+                <div class="form-field">
+                  <label for="clientNameInput">Nombre y Apellido <span class="req">*</span></label>
+                  <input type="text" id="clientNameInput" class="web-input" placeholder="Ej: Martín Cabrera" required>
+                </div>
+                <div class="form-field">
+                  <label for="clientPhoneInput" class="label-with-wa">
+                    <svg class="wa-svg-icon" width="15" height="15"><use href="#icon-whatsapp"/></svg>
+                    <span>WhatsApp / Teléfono <span class="req">*</span></span>
+                  </label>
+                  <input type="tel" id="clientPhoneInput" class="web-input" placeholder="Ej: 3543 534527" required>
+                </div>
+                <div class="form-field">
+                  <label for="clientDniInput">DNI <span class="req">*</span></label>
+                  <input type="text" id="clientDniInput" class="web-input" inputmode="numeric" placeholder="Ej: 38901234" required>
+                </div>
+                <div class="form-field">
+                  <label for="clientNotesInput">Aclaración (Opcional)</label>
+                  <input type="text" id="clientNotesInput" class="web-input" placeholder="Ej: Corte clásico, degradé, barba...">
+                </div>
+              </div>
+
+              <!-- MÓDULO DE COBRO DE SEÑA -->
+              <div class="deposit-payment-box">
+                <div class="deposit-header-bar">
+                  <div>
+                    <span class="deposit-tag">RESERVA CON SEÑA (50%)</span>
+                    <h4>Abono de Seña para Confirmar el Turno</h4>
+                  </div>
+                  <div class="deposit-amount-highlight">
+                    <span>Monto de la seña:</span>
+                    <strong id="depositAmountDisplay">$7.000</strong>
+                  </div>
+                </div>
+
+                <div class="payment-method-tabs">
+                  <button type="button" class="pay-tab-btn active" data-pay-method="transferencia">
+                    Transferencia / Mercado Pago
+                  </button>
+                  <button type="button" class="pay-tab-btn" data-pay-method="tarjeta">
+                    Tarjeta de Débito / Crédito
+                  </button>
+                </div>
+
+                <!-- Opción A: Transferencia / Alias -->
+                <div class="payment-method-panel active" id="panelPayTransferencia">
+                  <div class="bank-transfer-card">
+                    <div class="bank-details-col">
+                      <p class="bank-instruc">Transferí el valor de la seña a nuestra cuenta oficial de Vadón Peluquería y Barbería:</p>
+                      <div class="bank-data-rows">
+                        <div class="bank-row">
+                          <span>Titular:</span>
+                          <strong>Vadón Peluquería y Barbería</strong>
+                        </div>
+                        <div class="bank-row">
+                          <span>Alias Oficial:</span>
+                          <div class="alias-copy-group">
+                            <code id="officialAliasText">vadon.barberia.mp</code>
+                            <button type="button" class="btn-copy-alias" id="btnCopyAlias">Copiar Alias</button>
+                          </div>
+                        </div>
+                        <div class="bank-row">
+                          <span>CVU / CBU:</span>
+                          <code>0000003100084921540018</code>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="transfer-proof-col">
+                      <label for="transferCodeInput">Número de comprobante o últimos 4 dígitos <span class="req">*</span></label>
+                      <input type="text" id="transferCodeInput" class="web-input" placeholder="Ej: #8492">
+                      <span class="field-hint">Al confirmar podrás enviar tu comprobante directo a nuestro WhatsApp 3543 53-4527.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Opción B: Tarjeta Online -->
+                <div class="payment-method-panel" id="panelPayTarjeta">
+                  <div class="card-checkout-grid">
+                    <div class="form-field">
+                      <label for="cardHolderInput">Titular de la tarjeta <span class="req">*</span></label>
+                      <input type="text" id="cardHolderInput" class="web-input" placeholder="Ej: MARTIN CABRERA">
+                    </div>
+                    <div class="form-field">
+                      <label for="cardNumberInput">Número de Tarjeta <span class="req">*</span></label>
+                      <input type="text" id="cardNumberInput" class="web-input" maxlength="19" inputmode="numeric" placeholder="4509 •••• •••• ••••">
+                    </div>
+                    <div class="form-field">
+                      <label for="cardExpiryInput">Vencimiento (MM/AA) <span class="req">*</span></label>
+                      <input type="text" id="cardExpiryInput" class="web-input" maxlength="5" placeholder="08/29">
+                    </div>
+                    <div class="form-field">
+                      <label for="cardCvvInput">Código de Seguridad (CVV) <span class="req">*</span></label>
+                      <input type="password" id="cardCvvInput" class="web-input" maxlength="4" inputmode="numeric" placeholder="•••">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bookingFormError" class="web-error-alert" style="display: none;"></div>
+            </div>
+
+          </div>
+
+          <!-- Columna Lateral: Resumen de Reserva y Seña -->
+          <aside class="turnero-summary-sidebar">
+            <div class="summary-sticky-box">
+              <div class="summary-brand-head">
+                <img src="assets/images/vadon-logo.svg" alt="Logo Vadón" class="summary-logo">
+                <div>
+                  <span class="summary-top-badge">DETALLE DE RESERVA</span>
+                  <h3>Resumen de tu Turno</h3>
+                </div>
+              </div>
+
+              <div class="summary-list">
+                <div class="sum-item">
+                  <span>Sucursal:</span>
+                  <strong id="sumBranch">Vadón Unquillo</strong>
+                </div>
+                <div class="sum-item">
+                  <span>Dirección:</span>
+                  <strong id="sumAddress">Av. San Martín 892</strong>
+                </div>
+                <div class="sum-item">
+                  <span>Servicio:</span>
+                  <strong id="sumService">Corte de Cabello</strong>
+                </div>
+                <div class="sum-item">
+                  <span>Profesional:</span>
+                  <strong id="sumBarber">Primer barbero disponible</strong>
+                </div>
+                <div class="sum-item">
+                  <span>Fecha:</span>
+                  <strong id="sumDate">-</strong>
+                </div>
+                <div class="sum-item">
+                  <span>Horario:</span>
+                  <strong id="sumTime" class="gold-text">Seleccionar horario</strong>
+                </div>
+              </div>
+
+              <div class="summary-price-breakdown">
+                <div class="price-line">
+                  <span>Valor total del servicio:</span>
+                  <strong id="sumTotalPrice">$14.000</strong>
+                </div>
+                <div class="price-line deposit-line">
+                  <span>Seña a abonar ahora (50%):</span>
+                  <strong id="sumDepositPrice">$7.000</strong>
+                </div>
+                <div class="price-line remaining-line">
+                  <span>Saldo restante en salón:</span>
+                  <strong id="sumRemainingPrice">$7.000</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary-gold full-w btn-confirm-turn" id="btnSubmitBooking">
+                <span>Confirmar Seña y Reservar Turno</span>
+              </button>
+
+              <p class="summary-policy-note">
+                Horario de atención en las 3 sucursales: Lunes a Sábado de 10:00 a 21:00 hs.
+              </p>
+
+              <div class="recent-bookings-mini" id="myRecentBookingsBox" style="display: none;">
+                <h4>Tus Turnos Reservados</h4>
+                <div id="myRecentBookingsList"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         RESEÑAS Y OPINIONES DE CLIENTES
+         ======================================================================== -->
+    <section class="reviews-section section-padding" id="resenas">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">OPINIONES DE CLIENTES</span>
+          <h2 class="section-title">Reseñas sobre Vadón</h2>
+          <p class="section-subtitle">
+            Leé las opiniones de quienes visitan nuestras sucursales de Unquillo, Mendiolaza y Villa Allende o dejanos tu comentario.
+          </p>
+        </div>
+
+        <div class="reviews-overview-bar">
+          <div class="reviews-score-box">
+            <span class="big-score" id="reviewsAverageNumber">4.9</span>
+            <div>
+              <div class="stars-gold">★★★★★</div>
+              <span class="reviews-total-count" id="reviewsTotalCountText">Calificación promedio de nuestros clientes</span>
+            </div>
+          </div>
+
+          <div class="reviews-branch-filters" id="reviewsFilterButtons">
+            <button type="button" class="rev-filter-btn active" data-branch-filter="todas">Todas las Sedes</button>
+            <button type="button" class="rev-filter-btn" data-branch-filter="Unquillo">Unquillo</button>
+            <button type="button" class="rev-filter-btn" data-branch-filter="Mendiolaza">Mendiolaza</button>
+            <button type="button" class="rev-filter-btn" data-branch-filter="Villa Allende">Villa Allende</button>
+          </div>
+        </div>
+
+        <div class="reviews-content-layout">
+          <div class="reviews-cards-grid" id="reviewsListContainer"></div>
+
+          <div class="review-form-card">
+            <h3>Dejá tu Reseña</h3>
+            <p>Contanos cómo fue tu experiencia en Vadón Peluquería y Barbería.</p>
+
+            <form id="newReviewForm">
+              <div class="form-field">
+                <label for="revAuthorInput">Nombre y Apellido <span class="req">*</span></label>
+                <input type="text" id="revAuthorInput" class="web-input" placeholder="Ej: Gonzalo Quiroga" required>
+              </div>
+
+              <div class="form-field">
+                <label for="revBranchSelect">Sucursal visitada <span class="req">*</span></label>
+                <select id="revBranchSelect" class="web-input">
+                  <option value="Unquillo">Sucursal Unquillo (Av. San Martín 892)</option>
+                  <option value="Mendiolaza">Sucursal Mendiolaza (Av. Martín Tissera 1453)</option>
+                  <option value="Villa Allende">Sucursal Villa Allende (Av. Sáenz Peña 110)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Valoración <span class="req">*</span></label>
+                <div class="star-rating-picker" id="starRatingPicker">
+                  <button type="button" class="star-pick-btn active" data-star="1">★</button>
+                  <button type="button" class="star-pick-btn active" data-star="2">★</button>
+                  <button type="button" class="star-pick-btn active" data-star="3">★</button>
+                  <button type="button" class="star-pick-btn active" data-star="4">★</button>
+                  <button type="button" class="star-pick-btn active" data-star="5">★</button>
+                  <span class="star-pick-label" id="starRatingLabel">5 / 5 Excelente</span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="revCommentInput">Comentario <span class="req">*</span></label>
+                <textarea id="revCommentInput" class="web-input" rows="4" placeholder="Escribí tu opinión sobre el corte y la atención..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary-gold full-w">
+                Publicar Reseña
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         REDES SOCIALES Y CONTACTO DIRECTO
+         ======================================================================== -->
+    <section class="contact-section section-padding bg-soft-sand" id="contacto">
+      <div class="container">
+        <div class="contact-banner-card">
+          <div class="contact-banner-text">
+            <span class="section-tag">CANALES OFICIALES DE CONTACTO</span>
+            <h2>Consultas y Redes Sociales</h2>
+            <p>
+              Comunicate directamente a nuestro WhatsApp oficial o visitá nuestro perfil de Instagram
+              <strong>@vadonbarberia</strong> para conocer nuestras novedades en <strong>Unquillo</strong>, <strong>Mendiolaza</strong> y <strong>Villa Allende</strong>.
+            </p>
+          </div>
+
+          <div class="contact-social-buttons">
+            <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="social-card-link whatsapp">
+              <span class="social-icon-box wa-box">
+                <svg class="wa-svg-icon" width="24" height="24"><use href="#icon-whatsapp"/></svg>
+              </span>
+              <div>
+                <strong>WhatsApp Oficial</strong>
+                <span>3543 53-4527</span>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/vadonbarberia" target="_blank" rel="noopener" class="social-card-link instagram">
+              <span class="social-icon-box ig-box">
+                <svg width="22" height="22"><use href="#icon-instagram"/></svg>
+              </span>
+              <div>
+                <strong>Instagram Oficial</strong>
+                <span>@vadonbarberia</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER INSTITUCIONAL
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col-brand">
+        <a href="#inicio" class="brand-logo">
+          <img src="assets/images/vadon-logo.svg" alt="Vadón Peluquería y Barbería" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Vadón</span>
+            <span class="brand-subtitle">PELUQUERÍA Y BARBERÍA</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Peluquería y Barbería en Sierras Chicas, Córdoba.
+          Tres sucursales oficiales en Unquillo, Mendiolaza y Villa Allende.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direcciones Oficiales</h4>
+        <ul>
+          <li><strong>Unquillo:</strong> Av. San Martín 892</li>
+          <li><strong>Mendiolaza:</strong> Av. Martín Tissera 1453</li>
+          <li><strong>Villa Allende:</strong> Av. Sáenz Peña 110</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horarios de Atención</h4>
+        <ul>
+          <li>Lunes a Sábado: 10:00 a 21:00 hs</li>
+          <li>Turnos Online con Seña</li>
+          <li>Domingos: Cerrado</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto Oficial</h4>
+        <ul>
+          <li>
+            <a href="https://wa.link/cgqo0j" target="_blank" rel="noopener" class="footer-wa-link">
+              <svg class="wa-svg-icon" width="16" height="16"><use href="#icon-whatsapp"/></svg>
+              <span>WhatsApp: 3543 53-4527</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/vadonbarberia" target="_blank" rel="noopener" class="footer-ig-link">
+              <svg width="15" height="15"><use href="#icon-instagram"/></svg>
+              <span>Instagram: @vadonbarberia</span>
+            </a>
+          </li>
+          <li><a href="#turnero">Reservar Turno Online</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Vadón Peluquería y Barbería • Unquillo, Mendiolaza y Villa Allende (Córdoba, Argentina).</span>
     </div>
   </footer>
 
-  <script src="js/auth-store.js"></script>
-  <script src="js/auth-page.js"></script>
+  <!-- ==========================================================================
+       MODAL DE COMPROBANTE DE TURNO Y SEÑA ABONADA
+       ========================================================================== -->
+  <div class="modal-backdrop" id="bookingSuccessModal">
+    <div class="modal-box">
+      <div class="modal-box-header">
+        <h3>✓ Reserva y Seña Confirmadas</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseSuccessModal">✕</button>
+      </div>
+      <div class="modal-box-body">
+        <img src="assets/images/vadon-logo.svg" alt="Logo Vadón" class="modal-receipt-logo">
+        <div class="receipt-badge">COMPROBANTE OFICIAL VADÓN</div>
+        <h4>¡Tu turno ha sido agendado!</h4>
+        <p class="receipt-sub">Podés enviar tu comprobante directo a nuestro WhatsApp oficial.</p>
+
+        <div class="receipt-details" id="receiptDetailsBox"></div>
+
+        <div class="modal-actions-stack">
+          <a href="#" id="btnSendWhatsAppReceipt" target="_blank" rel="noopener" class="btn-whatsapp-solid full-w">
+            <svg class="wa-svg-icon" width="19" height="19"><use href="#icon-whatsapp"/></svg>
+            <span>Enviar Comprobante por WhatsApp (3543 53-4527)</span>
+          </a>
+          <button type="button" class="btn-outline-formal full-w" id="btnCloseReceiptSecondary">
+            Volver al Sitio Web
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de WhatsApp con Logo Oficial -->
+  <a href="https://wa.link/cgqo0j"
+     target="_blank" rel="noopener" class="floating-wa-btn" title="WhatsApp Oficial Vadón (3543 53-4527)">
+    <svg class="wa-svg-icon" width="22" height="22"><use href="#icon-whatsapp"/></svg>
+    <span class="wa-label">3543 53-4527</span>
+  </a>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
